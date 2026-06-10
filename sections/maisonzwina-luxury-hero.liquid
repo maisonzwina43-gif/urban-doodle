@@ -1,0 +1,850 @@
+{% comment %} ============================================================
+  Maison Zwina — Luxury Hero Section
+  Editorial, cinematic, premium. Inspired by Jacquemus, Rhode Skin, Apple.
+  Compatible with Shopify Dawn. No external dependencies.
+============================================================ {% endcomment %}
+
+{% assign hero_image = section.settings.hero_image %}
+{% assign hero_title = section.settings.hero_title | default: 'Crafted for the Extraordinary' %}
+{% assign hero_subtitle = section.settings.hero_subtitle | default: 'Maison Zwina merges couture craftsmanship with contemporary elegance.' %}
+{% assign primary_text = section.settings.primary_button_text | default: 'Discover the Collection' %}
+{% assign primary_url = section.settings.primary_button_link | default: routes.collections_url %}
+{% assign secondary_text = section.settings.secondary_button_text | default: 'Our Story' %}
+{% assign secondary_url = section.settings.secondary_button_link | default: routes.root_url %}
+
+<section
+  id="mz-hero-{{ section.id }}"
+  class="mz-hero"
+  aria-label="{{ hero_title | escape }}"
+>
+
+  {% comment %} — Custom cursor {% endcomment %}
+  <div class="mz-cursor" id="mzCursor" aria-hidden="true">
+    <div class="mz-cursor__dot"></div>
+    <div class="mz-cursor__ring"></div>
+  </div>
+
+  {% comment %} — Decorative lines {% endcomment %}
+  <div class="mz-deco mz-deco--left" aria-hidden="true"></div>
+  <div class="mz-deco mz-deco--right" aria-hidden="true"></div>
+  <div class="mz-deco mz-deco--top" aria-hidden="true"></div>
+
+  {% comment %} — Hero main area {% endcomment %}
+  <div class="mz-hero__inner">
+
+    {% comment %} — Left editorial column {% endcomment %}
+    <div class="mz-hero__content">
+      <p class="mz-hero__eyebrow mz-reveal" aria-hidden="true">
+        <span></span>Maison Zwina<span></span>
+      </p>
+
+      <h1 class="mz-hero__title mz-reveal">
+        {%- assign title_words = hero_title | split: ' ' -%}
+        {%- for word in title_words -%}
+          <span class="mz-word">{{ word }}</span>{% unless forloop.last %} {% endunless %}
+        {%- endfor -%}
+      </h1>
+
+      <p class="mz-hero__subtitle mz-reveal">
+        {{ hero_subtitle | escape }}
+      </p>
+
+      <div class="mz-hero__actions mz-reveal">
+        <a
+          href="{{ primary_url }}"
+          class="mz-btn mz-btn--primary"
+        >
+          <span>{{ primary_text | escape }}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="{{ secondary_url }}" class="mz-btn mz-btn--ghost">
+          {{ secondary_text | escape }}
+        </a>
+      </div>
+    </div>
+
+    {% comment %} — Floating product visual {% endcomment %}
+    <div class="mz-hero__visual" id="mzVisual" aria-hidden="true">
+      <div class="mz-glass" id="mzGlass">
+        <div class="mz-glass__inner" id="mzProduct">
+          {%- if hero_image != blank -%}
+            {%- assign hero_alt = hero_title | escape -%}
+            {{
+              hero_image
+              | image_url: width: 600
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                class: 'mz-glass__img',
+                alt: hero_alt,
+                widths: '300,400,500,600',
+                sizes: '(max-width:768px) 280px, 420px'
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'mz-glass__placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="mz-glass__glow" aria-hidden="true"></div>
+        <div class="mz-glass__shimmer" aria-hidden="true"></div>
+      </div>
+
+      <div class="mz-orbits" aria-hidden="true">
+        <div class="mz-orbit mz-orbit--1"></div>
+        <div class="mz-orbit mz-orbit--2"></div>
+      </div>
+    </div>
+
+  </div>
+
+  {% comment %} — Scroll indicator {% endcomment %}
+  <div class="mz-scroll-hint" aria-hidden="true">
+    <div class="mz-scroll-hint__line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+{% comment %} ============================================================
+  Feature blocks — revealed on scroll
+============================================================ {% endcomment %}
+<section class="mz-features" id="mzFeatures" aria-label="{{ 'sections.hero.features_label' | t | default: 'Our values' }}">
+  <div class="mz-features__grid">
+
+    {%- assign features = 'Handmade Excellence,Limited Collections,Timeless Elegance' | split: ',' -%}
+    {%- assign feature_descs = 'Each piece is handcrafted by artisans carrying generations of Moroccan savoir-faire.,Curated drops that honour scarcity and intention.,Beauty rituals that transcend season and trend.' | split: ',' -%}
+    {%- assign feature_icons = '✦,◈,◉' | split: ',' -%}
+
+    {%- for feature in features -%}
+      <article class="mz-feature mz-fade-up" style="--delay: {{ forloop.index0 | times: 120 }}ms">
+        <div class="mz-feature__icon">{{ feature_icons[forloop.index0] }}</div>
+        <div class="mz-feature__line" aria-hidden="true"></div>
+        <h2 class="mz-feature__title">{{ feature }}</h2>
+        <p class="mz-feature__desc">{{ feature_descs[forloop.index0] }}</p>
+      </article>
+    {%- endfor -%}
+
+  </div>
+</section>
+
+{% stylesheet %}
+
+/* ============================================================
+   Reset & tokens
+============================================================ */
+.mz-hero,
+.mz-hero *,
+.mz-features,
+.mz-features * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --mz-ivory: #F7F4EF;
+  --mz-ink: #1A1714;
+  --mz-gold: #C9A96E;
+  --mz-muted: #6B6560;
+  --mz-glass-bg: rgba(255,255,255,0.18);
+  --mz-glass-border: rgba(255,255,255,0.35);
+  --mz-shadow: 0 32px 80px rgba(26,23,20,0.14);
+  --mz-ease: cubic-bezier(0.76,0,0.24,1);
+  --mz-ease-out: cubic-bezier(0.22,1,0.36,1);
+  --mz-serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --mz-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ============================================================
+   Custom cursor
+============================================================ */
+@media (pointer: fine) {
+  body { cursor: none; }
+
+  .mz-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+  }
+
+  .mz-cursor__dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--mz-ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s var(--mz-ease);
+  }
+
+  .mz-cursor__ring {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--mz-ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s var(--mz-ease-out), width 0.35s var(--mz-ease-out), height 0.35s var(--mz-ease-out), opacity 0.35s;
+  }
+
+  .mz-cursor--hover .mz-cursor__ring {
+    width: 60px;
+    height: 60px;
+    opacity: 0.5;
+  }
+}
+
+@media (pointer: coarse) {
+  .mz-cursor { display: none; }
+}
+
+/* ============================================================
+   Hero section
+============================================================ */
+.mz-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: var(--mz-ivory);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Decorative thin lines */
+.mz-deco {
+  position: absolute;
+  background: rgba(26,23,20,0.08);
+  pointer-events: none;
+}
+
+.mz-deco--left {
+  left: clamp(24px, 5vw, 80px);
+  top: 10%;
+  width: 1px;
+  height: 80%;
+}
+
+.mz-deco--right {
+  right: clamp(24px, 5vw, 80px);
+  top: 10%;
+  width: 1px;
+  height: 80%;
+}
+
+.mz-deco--top {
+  top: clamp(24px, 5vh, 60px);
+  left: 10%;
+  width: 80%;
+  height: 1px;
+}
+
+/* Inner layout */
+.mz-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+  width: min(1300px, 100%);
+  margin: 0 auto;
+  padding: clamp(80px, 12vh, 140px) clamp(40px, 8vw, 100px);
+}
+
+@media (max-width: 860px) {
+  .mz-hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 100px 24px 60px;
+  }
+
+  .mz-hero__visual {
+    order: -1;
+  }
+
+  .mz-hero__actions {
+    justify-content: center;
+  }
+}
+
+/* Eyebrow */
+.mz-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mz-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mz-muted);
+  margin-bottom: 20px;
+}
+
+.mz-hero__eyebrow span {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--mz-gold);
+}
+
+/* Title */
+.mz-hero__title {
+  font-family: var(--mz-serif);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--mz-ink);
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+.mz-word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* Subtitle */
+.mz-hero__subtitle {
+  font-family: var(--mz-sans);
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--mz-muted);
+  max-width: 420px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+@media (max-width: 860px) {
+  .mz-hero__subtitle { margin-inline: auto; }
+}
+
+/* Actions */
+.mz-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.mz-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mz-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: transform 0.3s var(--mz-ease-out);
+}
+
+.mz-btn:hover { transform: translateY(-2px); }
+.mz-btn:active { transform: translateY(0); }
+
+.mz-btn--primary {
+  padding: 14px 28px;
+  background: var(--mz-ink);
+  color: var(--mz-ivory);
+  overflow: hidden;
+}
+
+.mz-btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mz-gold);
+  transform: translateX(-101%);
+  transition: transform 0.45s var(--mz-ease);
+}
+
+.mz-btn--primary:hover::before { transform: translateX(0); }
+
+.mz-btn--primary span,
+.mz-btn--primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.mz-btn--primary svg {
+  transition: transform 0.3s var(--mz-ease-out);
+}
+
+.mz-btn--primary:hover svg { transform: translateX(4px); }
+
+.mz-btn--ghost {
+  padding: 14px 0;
+  color: var(--mz-ink);
+  border-bottom: 1px solid currentColor;
+}
+
+.mz-btn--ghost::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--mz-gold);
+  transition: width 0.4s var(--mz-ease);
+}
+
+.mz-btn--ghost:hover::after { width: 100%; }
+
+/* ============================================================
+   Floating visual / glassmorphism card
+============================================================ */
+.mz-hero__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(360px, 50vh, 560px);
+}
+
+.mz-glass {
+  position: relative;
+  width: clamp(260px, 36vw, 420px);
+  aspect-ratio: 3/4;
+  background: var(--mz-glass-bg);
+  border: 1px solid var(--mz-glass-border);
+  border-radius: 4px;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--mz-shadow), inset 0 1px 0 rgba(255,255,255,0.5);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.mz-glass__inner {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.mz-glass__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateZ(20px);
+  filter: drop-shadow(0 20px 40px rgba(26,23,20,0.18));
+  transition: transform 0.6s var(--mz-ease-out);
+}
+
+.mz-glass__placeholder {
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.mz-glass__glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.22) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: inherit;
+  filter: blur(20px);
+}
+
+.mz-glass__shimmer {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-15deg);
+  animation: mzShimmer 4s ease-in-out infinite 1.5s;
+  pointer-events: none;
+}
+
+@keyframes mzShimmer {
+  0%, 100% { left: -60%; opacity: 0; }
+  10% { opacity: 1; }
+  50% { left: 130%; opacity: 1; }
+  60% { opacity: 0; }
+}
+
+/* Orbit rings */
+.mz-orbits {
+  position: absolute;
+  inset: -60px;
+  pointer-events: none;
+}
+
+.mz-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.18);
+}
+
+.mz-orbit--1 {
+  inset: 0;
+  animation: mzOrbit 20s linear infinite;
+}
+
+.mz-orbit--2 {
+  inset: 20px;
+  animation: mzOrbit 28s linear infinite reverse;
+}
+
+@keyframes mzOrbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   Scroll hint
+============================================================ */
+.mz-scroll-hint {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mz-sans);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mz-muted);
+  z-index: 2;
+  animation: mzBob 2.4s ease-in-out infinite;
+}
+
+.mz-scroll-hint__line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--mz-gold), transparent);
+}
+
+@keyframes mzBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ============================================================
+   Text reveal animation
+============================================================ */
+.mz-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--mz-ease-out), transform 0.9s var(--mz-ease-out);
+}
+
+.mz-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mz-hero__title .mz-word {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--mz-ease-out), transform 0.7s var(--mz-ease-out);
+}
+
+.mz-hero__title.is-visible .mz-word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mz-hero__subtitle.mz-reveal { transition-delay: 0.25s; }
+.mz-hero__actions.mz-reveal  { transition-delay: 0.4s;  }
+.mz-hero__eyebrow.mz-reveal  { transition-delay: 0.05s; }
+
+/* ============================================================
+   Feature blocks
+============================================================ */
+.mz-features {
+  background: var(--mz-ivory);
+  padding: clamp(80px, 12vh, 140px) clamp(40px, 8vw, 100px);
+}
+
+.mz-features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(40px, 6vw, 80px);
+  width: min(1300px, 100%);
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .mz-features__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+.mz-feature {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--mz-ease-out) var(--delay, 0ms),
+    transform 0.8s var(--mz-ease-out) var(--delay, 0ms);
+}
+
+.mz-feature.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mz-feature__icon {
+  font-size: 22px;
+  color: var(--mz-gold);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.mz-feature__line {
+  width: 32px;
+  height: 1px;
+  background: var(--mz-gold);
+  margin-bottom: 20px;
+}
+
+.mz-feature__title {
+  font-family: var(--mz-serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--mz-ink);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.mz-feature__desc {
+  font-family: var(--mz-sans);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--mz-muted);
+}
+
+{% endstylesheet %}
+
+{% javascript %}
+
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Utility: throttle
+  ============================================================ */
+  function throttle(fn, ms) {
+    var last = 0;
+    return function () {
+      var now = Date.now();
+      if (now - last >= ms) { last = now; fn.apply(this, arguments); }
+    };
+  }
+
+  /* ============================================================
+     Custom cursor
+  ============================================================ */
+  function initCursor() {
+    var cursor = document.getElementById('mzCursor');
+    if (!cursor || !window.matchMedia('(pointer: fine)').matches) return;
+
+    var dot  = cursor.querySelector('.mz-cursor__dot');
+    var ring = cursor.querySelector('.mz-cursor__ring');
+    var mx = -200, my = -200, rx = -200, ry = -200;
+
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform  = 'translate(calc(' + mx + 'px - 50%), calc(' + my + 'px - 50%))';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = 'translate(calc(' + rx + 'px - 50%), calc(' + ry + 'px - 50%))';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, [role="button"]').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cursor.classList.add('mz-cursor--hover'); });
+      el.addEventListener('mouseleave', function () { cursor.classList.remove('mz-cursor--hover'); });
+    });
+  }
+
+  /* ============================================================
+     Parallax tilt on product card
+  ============================================================ */
+  function initParallax() {
+    var glass   = document.getElementById('mzGlass');
+    var section = document.querySelector('.mz-hero');
+    if (!glass || !section || !window.matchMedia('(pointer: fine)').matches) return;
+
+    var maxTilt = 14;
+
+    section.addEventListener('mousemove', throttle(function (e) {
+      var rect = section.getBoundingClientRect();
+      var cx   = rect.left + rect.width  / 2;
+      var cy   = rect.top  + rect.height / 2;
+      var dx   = (e.clientX - cx) / (rect.width  / 2);
+      var dy   = (e.clientY - cy) / (rect.height / 2);
+      var rotY =  dx * maxTilt;
+      var rotX = -dy * maxTilt;
+      glass.style.transform = 'perspective(900px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) scale3d(1.03,1.03,1.03)';
+    }, 16));
+
+    section.addEventListener('mouseleave', function () {
+      glass.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      glass.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+      setTimeout(function () { glass.style.transition = ''; }, 620);
+    });
+  }
+
+  /* ============================================================
+     Scroll-based reveal (IntersectionObserver)
+  ============================================================ */
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.mz-reveal, .mz-fade-up').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+
+          if (el.classList.contains('mz-hero__title')) {
+            el.classList.add('is-visible');
+            var words = el.querySelectorAll('.mz-word');
+            words.forEach(function (w, i) {
+              setTimeout(function () {
+                w.style.transitionDelay = (i * 60) + 'ms';
+              }, 0);
+            });
+          } else {
+            el.classList.add('is-visible');
+          }
+
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.mz-reveal, .mz-fade-up').forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  /* ============================================================
+     Scroll scale effect on product card
+  ============================================================ */
+  function initScrollScale() {
+    var glass = document.getElementById('mzGlass');
+    if (!glass) return;
+
+    window.addEventListener('scroll', throttle(function () {
+      var scrollY  = window.scrollY;
+      var vh       = window.innerHeight;
+      var progress = Math.min(scrollY / vh, 1);
+      var scale    = 1 + progress * 0.06;
+      glass.style.transform = 'perspective(900px) scale3d(' + scale + ',' + scale + ',1)';
+    }, 16), { passive: true });
+  }
+
+  /* ============================================================
+     Init on DOMContentLoaded
+  ============================================================ */
+  function init() {
+    initCursor();
+    initParallax();
+    initReveal();
+    initScrollScale();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Luxury Hero",
+  "tag": "div",
+  "class": "mz-hero-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero content"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (product)",
+      "info": "Recommended: 600×800px, transparent PNG for best effect."
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Crafted for the Extraordinary"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "Maison Zwina merges couture craftsmanship with contemporary elegance."
+    },
+    {
+      "type": "header",
+      "content": "Primary button"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Button text",
+      "default": "Discover the Collection"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Button text",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero"
+    }
+  ]
+}
+{% endschema %}
